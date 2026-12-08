@@ -120,7 +120,19 @@ public class MainActivity extends Activity {
     private String movingKey;   // the app being moved with left/right, if any
     private TextView moveHint;  // shown above the apps while moving
     private boolean longPressed; // OK was held: swallow the key-up so the app doesn't open
+    // The tile that saw the OK key go down. A key-up without its key-down (the press that woke the
+    // TV from the screensaver, or one that started in another app) must not open anything.
+    private View okDownOn;
     private int shownBackground = -2; // index into backgrounds, -1 while the gradient shows, -2 before either
+    // "backgrounds = paintings": the screensaver's last painting, dimmed by painting_dim percent, and the
+    // page fades in over it when the screensaver ends.
+    private boolean paintings;
+    private ColorDrawable dimLayer;
+    private int dimAlpha; // dimLayer's alpha when the page shows
+    private boolean fading;
+    private String shownPainting; // the painting file and its date, so it's decoded only when it changes
+    private View page;
+    private static final int WAKE_FADE_MS = 900;
 
     private final BroadcastReceiver packagesChanged = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) { dirty = true; }
@@ -145,7 +157,9 @@ public class MainActivity extends Activity {
         conf = Conf.load(this);
         accent = conf.color("accent", Color.WHITE);
         perRow = Math.max(MIN_PER_ROW, Math.min(MAX_PER_ROW, conf.number("tiles_per_row", 6)));
-        backgrounds = backgroundList();
+        List<String> bg = conf.list("backgrounds", "all", true);
+        paintings = bg.size() == 1 && bg.get(0).equals("paintings");
+        backgrounds = paintings ? new String[0] : backgroundList();
         saveConfig(getIntent());
         loadFonts();
         scale = getResources().getDisplayMetrics().widthPixels / 1920f;
@@ -199,6 +213,7 @@ public class MainActivity extends Activity {
         root.addView(moveHint, at(px(MARGIN), px(ROW1_TOP - 64), -2, -2));
 
         setContentView(scroller);
+        page = scroller;
 
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_PACKAGE_ADDED);
@@ -305,8 +320,43 @@ public class MainActivity extends Activity {
         }
         refreshNetwork();
         refreshBackground(); // a new day brings the next picture
+        // Back from the screensaver: start from the bare, bright painting, so the first frame the TV
+        // shows already matches the screensaver; the fade itself starts when the page gets focus.
+        if (paintings && ArtStore.justWoke(this)) {
+            if (dimLayer != null) dimLayer.setAlpha(0);
+            page.setAlpha(0f);
+        }
         View f = getCurrentFocus();
         if (f == null && !tiles.isEmpty()) tiles.get(0).requestFocus();
+    }
+
+    // The page gets focus back only once the screensaver's window is gone, so the fade starts when it
+    // can be seen (onResume comes earlier, while the screensaver is still on top).
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) wakeFade();
+    }
+
+    // Right after the screensaver ends, the painting shows at full brightness, then dims while the
+    // clock and apps fade in over it.
+    private void wakeFade() {
+        boolean woke = paintings && ArtStore.takeJustWoke(this);
+        if (fading || (!woke && page.getAlpha() == 1f)) return;
+        refreshBackground();
+        final ColorDrawable dim = dimLayer;
+        final int full = dimAlpha;
+        if (!woke) { // too late for a fade: just show the page
+            if (dim != null) dim.setAlpha(full);
+            page.setAlpha(1f);
+            return;
+        }
+        fading = true;
+        Fade.run(WAKE_FADE_MS, t -> {
+            if (dim != null) dim.setAlpha(Math.round(full * t));
+            page.setAlpha(t);
+            if (t >= 1f) fading = false;
+        });
     }
 
     @Override
@@ -352,6 +402,10 @@ public class MainActivity extends Activity {
 
     // Decodes a picture only when it changes, so only one is ever held. Falls back to the gradient.
     private void refreshBackground() {
+        if (paintings) {
+            refreshPainting();
+            return;
+        }
         if (backgrounds.length == 0) {
             if (shownBackground != -1) getWindow().setBackgroundDrawable(background());
             shownBackground = -1;
@@ -366,6 +420,40 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) {}
         getWindow().setBackgroundDrawable(d != null ? d : background());
         shownBackground = d != null ? i : -1;
+    }
+
+    // The screensaver's last painting under a black layer (painting_dim percent, 60 by default), or the
+    // gradient until the screensaver has shown one.
+    private void refreshPainting() {
+        File f = ArtStore.currentFile(this);
+        String key = f == null ? null : f.getPath() + ":" + f.lastModified();
+        if (key != null && key.equals(shownPainting)) return;
+        android.util.DisplayMetrics m = getResources().getDisplayMetrics();
+        Bitmap b = f == null ? null : ArtStore.decode(f, m.widthPixels, m.heightPixels);
+        if (b == null) {
+            if (shownPainting != null || shownBackground != -1) getWindow().setBackgroundDrawable(background());
+            shownPainting = null;
+            shownBackground = -1;
+            dimLayer = null;
+            return;
+        }
+        BitmapDrawable art = new BitmapDrawable(getResources(), b);
+        int dim = Math.max(0, Math.min(90, conf.number("painting_dim", 60)));
+        dimAlpha = Math.round(255 * dim / 100f);
+        dimLayer = new ColorDrawable(Color.BLACK);
+        dimLayer.setAlpha(dimAlpha);
+        getWindow().setBackgroundDrawable(new LayerDrawable(new Drawable[] {centerCrop(art, b, m), dimLayer}));
+        shownPainting = key;
+        shownBackground = -1;
+    }
+
+    // A window background is stretched to fit; this crops the painting to the screen's shape instead.
+    private Drawable centerCrop(BitmapDrawable art, Bitmap b, android.util.DisplayMetrics m) {
+        float s = Math.max(m.widthPixels / (float) b.getWidth(), m.heightPixels / (float) b.getHeight());
+        int w = Math.round(m.widthPixels / s), h = Math.round(m.heightPixels / s);
+        int x = (b.getWidth() - w) / 2, y = (b.getHeight() - h) / 2;
+        Bitmap cropped = Bitmap.createBitmap(b, Math.max(0, x), Math.max(0, y), Math.min(w, b.getWidth()), Math.min(h, b.getHeight()));
+        return cropped == b ? art : new BitmapDrawable(getResources(), cropped);
     }
 
     // Custom tile art in assets/tiles/<package>.png takes the place of that app's own banner.
@@ -572,14 +660,15 @@ public class MainActivity extends Activity {
             }
             if (!ok) return false;
             if (down) {
-                if (ev.getRepeatCount() == 0) longPressed = false;
+                if (ev.getRepeatCount() == 0) { longPressed = false; okDownOn = v; }
                 else if (editable && !longPressed && (ev.isLongPress()
                         || ev.getEventTime() - ev.getDownTime() >= ViewConfiguration.getLongPressTimeout())) {
                     longPressed = true;
                     showEditMenu(key);
                 }
-            } else if (!longPressed) {
-                open(key);
+            } else {
+                if (!longPressed && okDownOn == v) open(key);
+                okDownOn = null;
             }
             return true;
         });

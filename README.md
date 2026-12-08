@@ -83,6 +83,7 @@ Or let your agent do it. Paste any of these into Claude Code or Codex, inside yo
 | Use your own tile art | *"Make a tile for Plex from this image, save it as a 16:9 PNG in tiles/ named after the app's package, rebuild and reinstall."* |
 | Add your own backgrounds | *"Resize these pictures to 1920x1080, darken them a little behind the clock and apps, put them in backgrounds/, add them to settings.conf, rebuild and reinstall."* |
 | Only plain backgrounds | *"Set backgrounds to none in settings.conf, rebuild and reinstall."* |
+| Paintings screensaver | *"Turn on the paintings screensaver and use its painting as the home background. Update settings.conf, rebuild and reinstall."* |
 | Change the colour | *"Set the accent in settings.conf to Quiet Home's yellow, rebuild and reinstall."* |
 | Change the clock | *"Show a 24-hour clock and a short date like Tue 4 Nov. Update settings.conf, rebuild and reinstall."* |
 | Add shortcuts | *"Add Bluetooth and Sound shortcuts next to the clock in settings.conf, rebuild and reinstall."* |
@@ -108,8 +109,11 @@ Or let your agent do it. Paste any of these into Claude Code or Codex, inside yo
 | `clock` | `auto`, `12h`, `24h` or `off` | `24h` |
 | `date` | Date pattern above the clock, empty for none | `EEE d MMM` |
 | `accent` | Colour of the focus glow, menus and move outline | `#FFD166` |
-| `backgrounds` | `all`, `none`, or file names from `backgrounds/` in order | `dusk.jpg, peaks.jpg` |
+| `backgrounds` | `all`, `none`, `paintings` (the screensaver's last painting, dimmed), or file names from `backgrounds/` in order | `dusk.jpg, peaks.jpg` |
 | `background_change` | `daily` or `fixed` | `fixed` |
+| `screensaver` | `paintings`: the TV's screensaver shows public-domain paintings, full screen, with no text. `off`: leave the TV's own | `paintings` |
+| `painting_minutes` | Minutes each painting stays on the screensaver, `1` to `60` | `3` |
+| `painting_dim` | How much darker the painting is behind the home screen, in percent, `0` to `90` | `60` |
 
 Files that go with it:
 
@@ -265,6 +269,14 @@ Then restart the TV. If the laptop never connects, use the TV's recovery mode or
 </details>
 
 <details>
+<summary><b>Does Quiet Home use the internet?</b></summary>
+<br>
+
+Only for the paintings screensaver. It downloads one painting at a time from Wikimedia Commons and keeps the last 40 on the TV, so it still works offline. Nothing else is sent anywhere: no accounts, no tracking. With `screensaver = off` and no `paintings` background, nothing is downloaded.
+
+</details>
+
+<details>
 <summary><b>For developers</b></summary>
 <br>
 
@@ -272,11 +284,14 @@ Then restart the TV. If the laptop never connects, use the TV's recovery mode or
 - `sh ci/smoke-test.sh <TV_IP or emulator>` installs it, checks it works, and undoes it.
 - Keep `key.jks`, which is made on your first build: updates must be signed with the same key. It's never committed.
 - The logo files are in [`brand/`](brand).
+- `python3 tools/paintings.py` rebuilds [`art/paintings.tsv`](art/paintings.tsv), the screensaver's list of paintings.
 
 </details>
 
 ## Credits
 
 Quiet Home started as a fork of [TV Detox](https://github.com/Ansub/tv-detox) by Ansub Khan (MIT). Background picture credits are in [`backgrounds/CREDITS.txt`](backgrounds/CREDITS.txt).
+
+The screensaver's paintings are public-domain works from the [Art Institute of Chicago](https://www.artic.edu/open-access) (collection data CC0). Their pictures come from [Wikimedia Commons](https://commons.wikimedia.org/), matched through [Wikidata](https://www.wikidata.org/) (CC0).
 
 <div align="center"><sub>MIT License</sub></div>

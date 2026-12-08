@@ -33,10 +33,12 @@ BT=$SDK/build-tools/34.0.0; [ -d "$BT" ] || BT=$(newest "$SDK/build-tools")
 JAR=$SDK/platforms/android-34/android.jar; [ -f "$JAR" ] || JAR=$(newest "$SDK/platforms")/android.jar
 [ -f "$JAR" ] && [ -x "$BT/aapt2" ] || { echo "Android SDK not found. Set ANDROID_HOME, and install a platform and build-tools (see the top of build.sh)." >&2; exit 1; }
 
-rm -rf out; mkdir -p out/classes out/dex out/assets/bg out/assets/tiles out/res-gen/values
+rm -rf out; mkdir -p out/classes out/dex out/assets/bg out/assets/tiles out/assets/art out/res-gen/values
 
-# What goes inside the app: the settings, the background pictures and the tile art.
+# What goes inside the app: the settings, the screensaver's list of paintings, the background pictures
+# and the tile art.
 cp "$CONF" out/assets/settings.conf
+cp art/paintings.tsv out/assets/art/
 for dir in . "$CONF_DIR"; do
   for f in "$dir"/backgrounds/*.jpg "$dir"/backgrounds/*.jpeg "$dir"/backgrounds/*.png "$dir"/backgrounds/*.webp; do
     [ -f "$f" ] && cp "$f" out/assets/bg/
