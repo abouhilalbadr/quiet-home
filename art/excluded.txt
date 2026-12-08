@@ -115,3 +115,89 @@
 198910  # Bamboo
 198916  # Flowers of All Seasons
 198948  # Landscape of the Four Seasons
+
+# Left out after a pass over the whole list, to keep a shorter set of favourites (the scrolls are here too).
+874  # Landscape
+893  # Landscape
+2156  # Lights of Other Days
+3546  # The Valley of Les Puits-Noir
+13455  # Clouds over the River before Rain 溪雲欲雨圖
+16502  # Mill of Pont Maupuit
+16542  # The Customs House at Varengeville
+16544  # Charing Cross Bridge, London
+16545  # Brooklyn Bridge
+16549  # Apples and Grapes
+16560  # Stack of Wheat (Snow Effect, Overcast Day)
+16617  # Chrysanthemums
+16629  # Fruits of the Midi
+16659  # Old Tower at Avignon
+19333  # Kitchen Still Life
+20534  # Roses in a Bowl
+20701  # Waterloo Bridge, Sunlight Effect
+21682  # Still Life
+27163  # Niagara Falls in Winter
+27170  # Still Life
+28560  # The Bedroom
+28853  # River Boat
+29401  # Wooded Landscape
+35427  # Matsuchiyama on the Sumida River
+43148  # The Gathering at the Orchid Pavilion
+43169  # Landscape 山水扇面
+43173  # Narcissus
+44017  # Landscape at Chailly
+44065  # Just Dessert
+46321  # On the Seine
+51450  # Pavilion of Eight Poems 八詠樓詩畫
+51577  # The White Tablecloth
+53058  # Forêt de Compiègne
+56862  # Purple Plums
+56905  # Nocturne: Blue and Gold—Southampton Water
+59823  # La Touques near Deauville
+59927  # Boats on the Beach at Étretat
+62450  # Still Life with a Basket of Fruit and a Bunch of Asparagus
+62536  # Autumn Mountains 秋山圖
+64818  # Stacks of Wheat (End of Summer)
+64957  # Grapes, Lemons, Pears, and Apples
+65811  # The Plate of Apples
+66042  # Trompe-l'Oeil Still Life with a Flower Garland and a Curtain
+68041  # Bamboo-Covered Stream in Spring Rain
+71771  # Winter Landscape
+71971  # Mist Rising at Sunset in the Catskills
+72180  # Still Life with Flowers
+72183  # Still Life with Fruit and Wine Jug
+75317  # Flowers of the Four Seasons 四季花卉圖
+75320  # Return to Stone Lake 石湖歸棹圖
+75361  # The Peach Blossom Spring 桃花源圖
+75507  # Still Life: Corner of a Table
+75568  # Recluse Dwellings in the Autumn Mountains
+75574  # Song of a Fisherman
+80072  # Ink Landscape
+80510  # Birds, Flowers and Insects
+80567  # Landscape
+81535  # Sea View, Calm Weather (Vue de mer, temps calme)
+81545  # Stacks of Wheat (Sunset, Snow Effect)
+81572  # Trouville (Grey and Green, the Silver Sea)
+84100  # Flowering Lotus
+84767  # The Bamboo Slope 竹坡圖
+86451  # Landscape
+94240  # Flowers: Poppies and Daisies
+100191  # Stack of Wheat (Thaw, Sunset)
+100829  # Magnolias on Light Blue Velvet Cloth
+111041  # Still Life with Eggs and a Leg of Mutton
+111059  # Flowers and Fruit in a Porcelain Bowl
+111318  # Stack of Wheat
+111436  # The Basket of Apples
+120154  # Still Life—Strawberries, Nuts, &c.
+120163  # Capture of the Tripoli by the Enterprise
+121377  # Boats at Rest
+122130  # Les Andelys, Côte d'Aval
+129849  # Houses at Murnau
+131407  # Wine, Cheese, and Fruit
+142521  # Mount Langya 琅琊山圖
+144467  # Farm near Duivendrecht
+145807  # Thistles
+153797  # Still Life: Wood Tankard and Metal Pitcher
+156596  # Fruit Piece
+198905  # Still Life with Ostrich Egg Cup and the Whitfield Heirlooms
+210482  # I'timad-ud-Daula's Tomb at Agra
+258490  # A Vanitas Still Life with a Flag, Candlestick, Musical Instruments, Books, Writing Paraphernalia, Globes, and Hourglass

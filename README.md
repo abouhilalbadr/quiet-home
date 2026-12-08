@@ -111,7 +111,7 @@ Or let your agent do it. Paste any of these into Claude Code or Codex, inside yo
 | `accent` | Colour of the focus glow, menus and move outline | `#FFD166` |
 | `backgrounds` | `all`, `none`, `paintings` (the screensaver's last painting, dimmed), or file names from `backgrounds/` in order | `dusk.jpg, peaks.jpg` |
 | `background_change` | `daily` or `fixed` | `fixed` |
-| `screensaver` | `paintings`: the TV's screensaver shows public-domain paintings of places, seas, flowers and still lifes (no people or animals), full screen, with no text. `off`: leave the TV's own | `paintings` |
+| `screensaver` | `paintings`: the TV's screensaver shows public-domain landscape and sea paintings (no people or animals), full screen, with no text. `off`: leave the TV's own | `paintings` |
 | `painting_minutes` | Minutes each painting stays on the screensaver, `1` to `60` | `3` |
 | `painting_dim` | How much darker the painting is behind the home screen, in percent, `0` to `90` | `60` |
 
