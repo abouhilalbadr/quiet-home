@@ -16,6 +16,7 @@ APP=$( [ -f "$CONF" ] && sed -n 's/^[[:space:]]*app_id[[:space:]]*=[[:space:]]*/
 APP=${APP:-com.abouhilalbadr.quiethome}
 ME=$APP/com.abouhilalbadr.quiethome.MainActivity
 DISABLED=/data/local/tmp/quiet-home-disabled.txt
+SAVER_SAVED=/data/local/tmp/quiet-home-screensaver.txt
 
 TARGET="$1"; APPS="$2"; QUICK="$3"
 [ -n "$TARGET" ] || { echo "Usage: sh install.sh <TV_IP> [\"app1,app2,...\"] [\"bluetooth,sound,picture\"]" >&2; exit 1; }
@@ -165,6 +166,16 @@ case "$(current_home)" in
         sh_tv "sed -i /$LAUNCHER/d $DISABLED" ;;
     esac ;;
 esac
+
+# The paintings screensaver, with screensaver = paintings in settings.conf. The TV's own screensaver
+# setting is saved first (once), so undo.sh can put it back.
+SAVER=$( [ -f "$CONF" ] && sed -n 's/^[[:space:]]*screensaver[[:space:]]*=[[:space:]]*//p' "$CONF" | tail -1 | tr -d '\r' | sed 's/[[:space:]]*$//')
+if [ "$SAVER" = paintings ]; then
+  sh_tv "[ -f $SAVER_SAVED ] || { echo \$(settings get secure screensaver_components); echo \$(settings get secure screensaver_enabled); } > $SAVER_SAVED"
+  sh_tv settings put secure screensaver_components "$APP/com.abouhilalbadr.quiethome.ArtDream"
+  sh_tv settings put secure screensaver_enabled 1
+  echo "Screensaver: paintings from the Art Institute of Chicago."
+fi
 
 adb -s "$TV" shell input keyevent KEYCODE_HOME
 if is_me; then

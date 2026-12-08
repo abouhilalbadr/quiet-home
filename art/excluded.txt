@@ -1,0 +1,237 @@
+# Paintings left out of the screensaver, picked out by eye: people, animals or writing show in them
+# though the museum's tags don't say so, and (at the end) folding screens. tools/paintings.py skips
+# them. One Art Institute id per line; the title after # is only a reminder.
+5355  # Village in Brittany
+8044  # Genre Scenes (Fūzoku byōbu)
+12813  # Mount Hôrai
+13120  # Krishna's Fifth and Sixth Avatars, page from a copy of the Gitagovinda of Jayaveda
+14027  # Two Beauties on a Veranda
+14309  # Coast Scene, Bathers
+14780  # The Tale of Genji
+20198  # The Tale of Genji
+22153  # Water Carriers on the Nile
+23480  # Southern Barbarians
+23481  # Southern Barbarians
+27138  # A Friendly Warning
+30701  # The Old Mill
+36550  # Women's Bathhouse and Laundry
+39691  # Nantasket Beach
+40558  # Bamboo Grove and Tea Stove 竹爐圖
+43183  # Scholar Playing a Qin 弹琴折扇
+44831  # Boston Common
+46264  # The Demon Sambar Throws the Infant Pradyumna into the River, page from a Dispersed Bhagavata Purana manuscript
+46266  # Pradyumna Enters the Palace of the Demon Sambar and Challenges him to Battle, page from a Dispersed Bhagavata Purana manuscript
+46269  # Rukmini Seeks Krishna's Permission to Visit her Brother Rukma, page from a Dispersed Bhagavata Purana manuscript
+49011  # History of the Life of Tao Yuanming
+49025  # King Yu Moving a Mountain to Control the Floods
+49028  # Drinking and Dancing before the Tribal Chief
+49425  # Horses at a Fountain
+55380  # Old Virginia Home
+55692  # New England Country Seat
+56731  # Legends of the Yūzū Nembutsu Sect
+57215  # Storm in Umbria
+60237  # Krishna's Marriage to Kalinda, page from a Dispersed Bhagavata Purana manuscript
+62144  # Farhad Carrying Shirin and Her Horse, from a copy of the Khamsa of Nizami
+64715  # After a Summer Shower
+64740  # Landscape, Sunset
+65011  # Hillside with Trees
+65353  # The Storm
+68388  # Catskill Mountains
+68784  # Summer in the Catskills
+69538  # Point Breeze, the Estate of Joseph Napoleon Bonaparte at Bordentown, New Jersey
+69541  # One Dollar Silver Certificate
+69844  # The Lonely Farm, Nantucket
+70594  # The Lion Tamer
+72398  # Cows in a Pond at Sunset
+75091  # One Hundred Cranes 百鶴圖
+76645  # Twelve Poetic Immortals and Their Poems
+79505  # A Hunt in the Mountains of Heaven
+79572  # The Xuehong Pavilion in a Scholar's Garden
+80215  # Flowers and Insects
+81574  # Grey and Silver: Old Battersea Reach
+84123  # Drinking at Night
+87201  # Sumiyoshi Monogatari
+89516  # Four Recruits in White Dhotis, page from the Fraser Album
+89984  # Washing the Elephant
+90048  # Distant View of Niagara Falls
+90333  # An Alcove in the Art Students' League
+96627  # The Wangchuan Villa 網川圖
+97884  # A Glimpse into Hell, or Fear
+97887  # The Interpreter Waved at the Youth
+97890  # Ceremony of the Fastest Horse
+97891  # I Will Tell the White Man
+97892  # Nothing But Cheerful Looks Followed the Bat
+97893  # This Was a Fatal Embarkation
+97894  # Rushing Red Lodges Passed through the Line
+97896  # First and Best Camp of the Trip
+97898  # Paddling the Wounded British Officer
+97902  # How the Horses Died for Their Country at Santiago
+97908  # Slave Market
+100487  # Shah Inayat Allah of Sind with his Musician Makkhu and his Attendant Shaykh Qiyam al-Din, page from the Fraser Album
+104082  # Fish
+105474  # Houses on the Fox River, Illinois
+109571  # Tantric Temple Banner of a Dancing Goddess Flanked by Dakinis
+110760  # The Adventures of Ulysses
+120669  # Seduction Scene on a Terrace by Moonlight
+131822  # Four Princes in Procession Visit a Sage, page from a copy of the Ramayana
+131908  # The Infant Krishna Spirited Away by Vasudev, from a copy of the Dispersed Bhagavat Purana
+136394  # The Attack on Chew's House during the Battle of Germantown, 1777
+142524  # The Four Accomplishments
+145673  # The Tale of Taishokan
+149075  # Envoys Presenting Tribute
+151047  # A Beauty Behind a Screen
+157107  # Monastic Decree
+184668  # One of a Pair of Manuscript Covers from the Perfection of Wisdom Sutra (Ashtasahasrika Prajnaparamita Sutra)
+185008  # One of a Pair of Manuscript Covers from the Glorification of the Great Goddess (Devimahatmya)
+193241  # Jingoji Sutra and Wrapper
+196282  # The Prairie on Fire
+198874  # The Tale of Genji
+198908  # Rebirth of the Nun Anyo
+217675  # Album of Landscapes and Calligraphy for Liu Songfu
+217679  # Album of Landscapes and Calligraphy for Liu Songfu
+217681  # Album of Landscapes and Calligraphy for Liu Songfu
+217683  # Album of Landscapes and Calligraphy for Liu Songfu
+217685  # Landscape and Figure, from an album of Landscapes and Calligraphy for Liu Songfu 山水册页
+217696  # Album of Landscapes and Calligraphy for Liu Songfu
+217698  # Album of Landscapes and Calligraphy for Liu Songfu
+220160  # One of a Pair of Manuscript Covers from the Perfection of Wisdom Sutra (Ashtasahasrika Prajnaparamita Sutra)
+220168  # One of a Pair of Manuscript Covers from the Glorification of the Great Goddess (Devimahatmya)
+228951  # A Poem from the Shin Kokinshu with Design of Shinobugusa Grasses
+241452  # Monkey Trainers and Scenes of Chinese Life
+
+# Folding screens: photographed as objects, with their frames and the gallery wall around them.
+7633  # Landscape of the Four Seasons
+7634  # Landscape of the Four Seasons
+11272  # Maize and Cockscombs
+30419  # Flowers of All Seasons
+30420  # Flowers of All Seasons
+60300  # Morning Glories
+87263  # Flowers of Autumn and Winter
+92960  # Bamboo
+92961  # Bamboo
+127643  # Flowering Cherry and Autumn Maples with Poem Slips
+127644  # Autumn Maples with Poem Slips
+140604  # Baskets with Flowers of the Four Seasons
+198910  # Bamboo
+198916  # Flowers of All Seasons
+198948  # Landscape of the Four Seasons
+
+# Left out after a pass over the whole list, to keep a shorter set of favourites (the scrolls are here too).
+874  # Landscape
+893  # Landscape
+2156  # Lights of Other Days
+3546  # The Valley of Les Puits-Noir
+13455  # Clouds over the River before Rain 溪雲欲雨圖
+16502  # Mill of Pont Maupuit
+16542  # The Customs House at Varengeville
+16544  # Charing Cross Bridge, London
+16545  # Brooklyn Bridge
+16549  # Apples and Grapes
+16560  # Stack of Wheat (Snow Effect, Overcast Day)
+16617  # Chrysanthemums
+16629  # Fruits of the Midi
+16659  # Old Tower at Avignon
+19333  # Kitchen Still Life
+20534  # Roses in a Bowl
+20701  # Waterloo Bridge, Sunlight Effect
+21682  # Still Life
+27163  # Niagara Falls in Winter
+27170  # Still Life
+28560  # The Bedroom
+28853  # River Boat
+29401  # Wooded Landscape
+35427  # Matsuchiyama on the Sumida River
+43148  # The Gathering at the Orchid Pavilion
+43169  # Landscape 山水扇面
+43173  # Narcissus
+44017  # Landscape at Chailly
+44065  # Just Dessert
+46321  # On the Seine
+51450  # Pavilion of Eight Poems 八詠樓詩畫
+51577  # The White Tablecloth
+53058  # Forêt de Compiègne
+56862  # Purple Plums
+56905  # Nocturne: Blue and Gold—Southampton Water
+59823  # La Touques near Deauville
+59927  # Boats on the Beach at Étretat
+62450  # Still Life with a Basket of Fruit and a Bunch of Asparagus
+62536  # Autumn Mountains 秋山圖
+64818  # Stacks of Wheat (End of Summer)
+64957  # Grapes, Lemons, Pears, and Apples
+65811  # The Plate of Apples
+66042  # Trompe-l'Oeil Still Life with a Flower Garland and a Curtain
+68041  # Bamboo-Covered Stream in Spring Rain
+71771  # Winter Landscape
+71971  # Mist Rising at Sunset in the Catskills
+72180  # Still Life with Flowers
+72183  # Still Life with Fruit and Wine Jug
+75317  # Flowers of the Four Seasons 四季花卉圖
+75320  # Return to Stone Lake 石湖歸棹圖
+75361  # The Peach Blossom Spring 桃花源圖
+75507  # Still Life: Corner of a Table
+75568  # Recluse Dwellings in the Autumn Mountains
+75574  # Song of a Fisherman
+80072  # Ink Landscape
+80510  # Birds, Flowers and Insects
+80567  # Landscape
+81535  # Sea View, Calm Weather (Vue de mer, temps calme)
+81545  # Stacks of Wheat (Sunset, Snow Effect)
+81572  # Trouville (Grey and Green, the Silver Sea)
+84100  # Flowering Lotus
+84767  # The Bamboo Slope 竹坡圖
+86451  # Landscape
+94240  # Flowers: Poppies and Daisies
+100191  # Stack of Wheat (Thaw, Sunset)
+100829  # Magnolias on Light Blue Velvet Cloth
+111041  # Still Life with Eggs and a Leg of Mutton
+111059  # Flowers and Fruit in a Porcelain Bowl
+111318  # Stack of Wheat
+111436  # The Basket of Apples
+120154  # Still Life—Strawberries, Nuts, &c.
+120163  # Capture of the Tripoli by the Enterprise
+121377  # Boats at Rest
+122130  # Les Andelys, Côte d'Aval
+129849  # Houses at Murnau
+131407  # Wine, Cheese, and Fruit
+142521  # Mount Langya 琅琊山圖
+144467  # Farm near Duivendrecht
+145807  # Thistles
+153797  # Still Life: Wood Tankard and Metal Pitcher
+156596  # Fruit Piece
+198905  # Still Life with Ostrich Egg Cup and the Whitfield Heirlooms
+210482  # I'timad-ud-Daula's Tomb at Agra
+258490  # A Vanitas Still Life with a Flag, Candlestick, Musical Instruments, Books, Writing Paraphernalia, Globes, and Hourglass
+
+# Left out in a second pass, to keep the favourites only.
+889  # Barks Fleeing Before the Storm
+4783  # Poppy Field (Giverny)
+8971  # Coast of Maine
+8980  # Landscape with Two Poplars
+12535  # The Schooner Jane of Bath, Maine
+14556  # Auvers, Panoramic View
+14586  # The Poet's Garden
+14624  # Stacks of Wheat (End of Day, Autumn)
+14630  # Venice, Palazzo Dario
+16487  # The Bay of Marseille, Seen from L'Estaque
+20545  # Rocks at Port-Goulphar, Belle-Île
+25806  # View of Genoa
+39554  # An Alpine Scene
+47582  # Hampstead, Stormy Sky
+49651  # Landscape with Cottages
+60239  # The Essex Canal
+60755  # Landscape with the Ruins of the Castle of Egmond
+60809  # Landscape
+68792  # A Marine
+72801  # Icebound
+81507  # House of Mère Bazot
+81537  # Bordighera
+81546  # The Petite Creuse River
+81557  # Seascape
+86998  # Sandvika, Norway
+90062  # Ghost Dance (The Vision of Life)
+94239  # Landscape
+97292  # Spring in France
+97933  # Water Lily Pond
+103139  # Waterloo Bridge, Gray Weather
+139907  # The Estuary Farm
+185185  # Coming Squall (Nahant Beach with a Summer Shower)

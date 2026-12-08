@@ -51,6 +51,14 @@ done
 check "Home opens Quiet Home" 'case "$(home)" in "$APP"/*) true ;; *) false ;; esac' \
   'sh_tv cmd role add-role-holder --user 0 android.app.role.HOME "$APP"; sh_tv cmd package set-home-activity "$ME"'
 
+SAVER=$( [ -f "$CONF" ] && sed -n 's/^[[:space:]]*screensaver[[:space:]]*=[[:space:]]*//p' "$CONF" | tail -1 | tr -d '\r' | sed 's/[[:space:]]*$//')
+if [ "$SAVER" = paintings ]; then
+  DREAM=$APP/com.abouhilalbadr.quiethome.ArtDream
+  check "Screensaver shows paintings" \
+    '[ "$(sh_tv settings get secure screensaver_components)" = "$DREAM" ] && [ "$(sh_tv settings get secure screensaver_enabled)" = 1 ]' \
+    'sh_tv settings put secure screensaver_components "$DREAM"; sh_tv settings put secure screensaver_enabled 1'
+fi
+
 if [ -n "$LIST" ]; then
   echo "Your changes ($LIST)"
   grep -v '^[[:space:]]*#' "$LIST" | grep -v '^[[:space:]]*$' | while read -r kind a b c; do
