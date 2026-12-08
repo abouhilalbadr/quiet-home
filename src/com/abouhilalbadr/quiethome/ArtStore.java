@@ -18,7 +18,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 // The screensaver's paintings: public-domain works from the Art Institute of Chicago, listed in
 // assets/art/paintings.tsv (made by tools/paintings.py) and downloaded from Wikimedia Commons, which
@@ -56,6 +58,17 @@ final class ArtStore {
     }
 
     static File file(Context c, Painting p) { return new File(dir(c), p.id + ".jpg"); }
+
+    // The ids on the list. A painting taken off the list in an update is no longer shown, even if the TV
+    // still has its picture.
+    private static Set<String> ids;
+    private static synchronized Set<String> ids(Context c) {
+        if (ids == null) {
+            ids = new HashSet<>();
+            for (Painting p : list(c)) ids.add(p.id);
+        }
+        return ids;
+    }
 
     // Paintings already on the TV, to show when there's no internet.
     static List<Painting> kept(Context c, List<Painting> all) {
@@ -95,10 +108,19 @@ final class ArtStore {
         }
     }
 
-    // Keeps the newest MAX_KEPT pictures. The one on screen is never the oldest, so it stays.
-    private static void trim(Context c) {
-        File[] files = dir(c).listFiles((d, n) -> n.endsWith(".jpg"));
-        if (files == null || files.length <= MAX_KEPT) return;
+    // Deletes pictures no longer on the list, then keeps the newest MAX_KEPT. The one on screen is never
+    // the oldest, so it stays.
+    static void trim(Context c) {
+        Set<String> listed = ids(c);
+        File[] all = dir(c).listFiles((d, n) -> n.endsWith(".jpg"));
+        if (all == null) return;
+        List<File> kept = new ArrayList<>();
+        for (File f : all) {
+            if (listed.contains(f.getName().substring(0, f.getName().length() - 4))) kept.add(f);
+            else f.delete();
+        }
+        File[] files = kept.toArray(new File[0]);
+        if (files.length <= MAX_KEPT) return;
         Arrays.sort(files, new Comparator<File>() { // not comparingLong: that needs Android 7
             @Override public int compare(File a, File b) { return Long.compare(a.lastModified(), b.lastModified()); }
         });
@@ -125,11 +147,21 @@ final class ArtStore {
     }
 
     // The painting the screensaver showed last, if its picture is still on the TV.
+    // If that painting was taken off the list, the newest picture still on it.
     static File currentFile(Context c) {
+        Set<String> listed = ids(c);
         String id = prefs(c).getString("current", null);
-        if (id == null) return null;
-        File f = new File(dir(c), id + ".jpg");
-        return f.isFile() ? f : null;
+        if (id != null && listed.contains(id)) {
+            File f = new File(dir(c), id + ".jpg");
+            if (f.isFile()) return f;
+        }
+        File newest = null;
+        File[] all = dir(c).listFiles((d, n) -> n.endsWith(".jpg"));
+        if (all != null) for (File f : all) {
+            if (!listed.contains(f.getName().substring(0, f.getName().length() - 4))) continue;
+            if (newest == null || f.lastModified() > newest.lastModified()) newest = f;
+        }
+        return newest;
     }
 
     // The screensaver notes when a button ended it, so the home screen can fade in from the painting.

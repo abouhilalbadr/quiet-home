@@ -53,6 +53,7 @@ public class ArtDream extends DreamService {
         final long every = 60_000L * Math.max(1, Math.min(60, Conf.load(this).number("painting_minutes", 3)));
         running = true;
         worker = new Thread(() -> {
+            ArtStore.trim(this); // drop pictures an update took off the list
             boolean first = true;
             while (running) {
                 ArtStore.Painting p = pick(first);
