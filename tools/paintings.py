@@ -9,7 +9,7 @@ cropping.
 
 The screensaver is meant to be calm, so paintings of people or animals are left out: first those the
 museum tags with such subjects, then the ones in art/excluded.txt, picked out by eye because the tags
-miss small figures. Check any new paintings this adds by eye too, and add those to excluded.txt.
+miss small figures (folding screens are left out there too: they're photographed with their frames). Check any new paintings this adds by eye too, and add those to excluded.txt.
 
     python3 tools/paintings.py      (needs internet, takes about half a minute)
 """

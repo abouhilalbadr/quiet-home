@@ -1,6 +1,6 @@
-# Paintings left out of the screensaver because people, animals or writing show in them, though the
-# museum's tags don't say so. Picked out by eye; tools/paintings.py skips them. One Art Institute id
-# per line; the title after # is only a reminder.
+# Paintings left out of the screensaver, picked out by eye: people, animals or writing show in them
+# though the museum's tags don't say so, and (at the end) folding screens. tools/paintings.py skips
+# them. One Art Institute id per line; the title after # is only a reminder.
 5355  # Village in Brittany
 8044  # Genre Scenes (Fūzoku byōbu)
 12813  # Mount Hôrai
@@ -98,3 +98,20 @@
 220168  # One of a Pair of Manuscript Covers from the Glorification of the Great Goddess (Devimahatmya)
 228951  # A Poem from the Shin Kokinshu with Design of Shinobugusa Grasses
 241452  # Monkey Trainers and Scenes of Chinese Life
+
+# Folding screens: photographed as objects, with their frames and the gallery wall around them.
+7633  # Landscape of the Four Seasons
+7634  # Landscape of the Four Seasons
+11272  # Maize and Cockscombs
+30419  # Flowers of All Seasons
+30420  # Flowers of All Seasons
+60300  # Morning Glories
+87263  # Flowers of Autumn and Winter
+92960  # Bamboo
+92961  # Bamboo
+127643  # Flowering Cherry and Autumn Maples with Poem Slips
+127644  # Autumn Maples with Poem Slips
+140604  # Baskets with Flowers of the Four Seasons
+198910  # Bamboo
+198916  # Flowers of All Seasons
+198948  # Landscape of the Four Seasons
