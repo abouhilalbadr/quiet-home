@@ -201,3 +201,37 @@
 198905  # Still Life with Ostrich Egg Cup and the Whitfield Heirlooms
 210482  # I'timad-ud-Daula's Tomb at Agra
 258490  # A Vanitas Still Life with a Flag, Candlestick, Musical Instruments, Books, Writing Paraphernalia, Globes, and Hourglass
+
+# Left out in a second pass, to keep the favourites only.
+889  # Barks Fleeing Before the Storm
+4783  # Poppy Field (Giverny)
+8971  # Coast of Maine
+8980  # Landscape with Two Poplars
+12535  # The Schooner Jane of Bath, Maine
+14556  # Auvers, Panoramic View
+14586  # The Poet's Garden
+14624  # Stacks of Wheat (End of Day, Autumn)
+14630  # Venice, Palazzo Dario
+16487  # The Bay of Marseille, Seen from L'Estaque
+20545  # Rocks at Port-Goulphar, Belle-Île
+25806  # View of Genoa
+39554  # An Alpine Scene
+47582  # Hampstead, Stormy Sky
+49651  # Landscape with Cottages
+60239  # The Essex Canal
+60755  # Landscape with the Ruins of the Castle of Egmond
+60809  # Landscape
+68792  # A Marine
+72801  # Icebound
+81507  # House of Mère Bazot
+81537  # Bordighera
+81546  # The Petite Creuse River
+81557  # Seascape
+86998  # Sandvika, Norway
+90062  # Ghost Dance (The Vision of Life)
+94239  # Landscape
+97292  # Spring in France
+97933  # Water Lily Pond
+103139  # Waterloo Bridge, Gray Weather
+139907  # The Estuary Farm
+185185  # Coming Squall (Nahant Beach with a Summer Shower)
